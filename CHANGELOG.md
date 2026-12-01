@@ -1,5 +1,15 @@
 # Changelog
 
+## [12.6.1](https://github.com/Flagsmith/flagsmith-js-client/compare/v12.6.0...v12.6.1) (2026-12-01)
+
+
+### Other
+
+* **deps-dev:** bump moment from 2.30.1 to 2.31.0 ([#423](https://github.com/Flagsmith/flagsmith-js-client/issues/423)) ([4263691](https://github.com/Flagsmith/flagsmith-js-client/commit/4263691205f87f21fa5f1dffb7977ad194b0ee5e))
+* **deps-dev:** bump serialize-javascript from 7.0.6 to 7.1.4 ([#436](https://github.com/Flagsmith/flagsmith-js-client/issues/436)) ([2c9bfab](https://github.com/Flagsmith/flagsmith-js-client/commit/2c9bfabae438c4573a875dcb7fb5e74d7fe99c77))
+* **deps:** bump brace-expansion from 1.1.18 to 1.1.21 ([#425](https://github.com/Flagsmith/flagsmith-js-client/issues/425)) ([80d6505](https://github.com/Flagsmith/flagsmith-js-client/commit/80d6505c9620d912cbdf1dd89d802b0597dcb809))
+* remove release-please workflow ([#448](https://github.com/Flagsmith/flagsmith-js-client/issues/448)) ([2fbec5d](https://github.com/Flagsmith/flagsmith-js-client/commit/2fbec5da39213d171cc458092dd9f2c1271f12d1))
+
 ## [12.6.0](https://github.com/Flagsmith/flagsmith-js-client/compare/v12.5.0...v12.6.0) (2026-11-23)
 
 
