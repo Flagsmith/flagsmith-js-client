@@ -11,6 +11,8 @@ jobs:
   package:
     runs-on: ubuntu-latest
     name: Publish Internal NPM Package
+    # Any branch can publish an internal build, but it needs approval
+    environment: npm-internal
 
     steps:
       - name: Cloning repo
