@@ -1,5 +1,18 @@
 # Changelog
 
+## [12.6.2](https://github.com/Flagsmith/flagsmith-js-client/compare/v12.6.1...v12.6.2) (2026-12-04)
+
+
+### CI
+
+* Add explicit GITHUB_TOKEN permissions to pull request workflow ([#456](https://github.com/Flagsmith/flagsmith-js-client/issues/456)) ([a579559](https://github.com/Flagsmith/flagsmith-js-client/commit/a57955951613981ba60db783bde1a9fe364f5722))
+* Publish from a protected environment and pin actions ([#458](https://github.com/Flagsmith/flagsmith-js-client/issues/458)) ([e5968f7](https://github.com/Flagsmith/flagsmith-js-client/commit/e5968f7b14304ee08e7d11fb0526e0586394ebe4))
+
+
+### Other
+
+* Use the shared Renovate preset ([#454](https://github.com/Flagsmith/flagsmith-js-client/issues/454)) ([a59c740](https://github.com/Flagsmith/flagsmith-js-client/commit/a59c740c3a45dddb59737129364af2590b0d7350))
+
 ## [12.6.1](https://github.com/Flagsmith/flagsmith-js-client/compare/v12.6.0...v12.6.1) (2026-12-01)
 
 
