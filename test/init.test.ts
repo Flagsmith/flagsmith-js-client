@@ -214,6 +214,48 @@ describe('Flagsmith.init', () => {
             }),
         );
     });
+    test('initialising with transient traits should request the API correctly', async () => {
+        const onChange = jest.fn();
+        const testIdentityWithTransientTraits = `test_identity_with_transient_traits`;
+        const { flagsmith, initConfig, mockFetch } = getFlagsmith({
+            onChange,
+            identity: testIdentityWithTransientTraits,
+            traits: {
+                number_trait: 1,
+                string_trait: 'Example',
+                transient_trait: { value: 'Example', transient: true },
+            },
+        });
+        mockFetch.mockResolvedValueOnce({
+            status: 200,
+            text: () => fs.readFile(`./test/data/identities_${testIdentityWithTransientTraits}.json`, 'utf8'),
+        });
+        await flagsmith.init(initConfig);
+        expect(mockFetch).toHaveBeenCalledWith(
+            'https://edge.api.flagsmith.com/api/v1/identities/',
+            expect.objectContaining({
+                method: 'POST',
+                body: JSON.stringify({
+                    identifier: testIdentityWithTransientTraits,
+                    traits: [
+                        {
+                            trait_key: 'number_trait',
+                            trait_value: 1,
+                        },
+                        {
+                            trait_key: 'string_trait',
+                            trait_value: 'Example',
+                        },
+                        {
+                            trait_key: 'transient_trait',
+                            trait_value: 'Example',
+                            transient: true,
+                        },
+                    ],
+                }),
+            }),
+        );
+    });
     test('should not reject but call onError, when the API cannot be reached with the cache populated', async () => {
         const onError = jest.fn();
         const { flagsmith, initConfig, AsyncStorage } = getFlagsmith({
