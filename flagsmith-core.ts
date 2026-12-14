@@ -351,11 +351,7 @@ const Flagsmith = class {
             }
             evaluationContext.identity = identity || traits ? {
                 identifier: identity,
-                traits: traits ? Object.fromEntries(
-                    Object.entries(traits).map(
-                        ([tKey, tValue]) => [tKey, {value: tValue}]
-                    )
-                ) : {},
+                traits: traits ? toTraitEvaluationContextObject(traits) : {},
             } : evaluationContext.identity;
             this.evaluationContext = evaluationContext;
             this.api = ensureTrailingSlash(api);
