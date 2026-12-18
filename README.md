@@ -28,6 +28,47 @@ npm install @flagsmith/react-native
 
 For full documentation visit [https://docs.flagsmith.com/clients/javascript/](https://docs.flagsmith.com/clients/javascript/)
 
+### Next.js Pages Router / SSR: `options` is required with `serverState`
+
+When server-rendering (for example with the Next.js Pages Router), pass
+the state fetched on the server to `FlagsmithProvider` via the
+`serverState` prop **and** pass the `options` prop:
+
+```tsx
+<FlagsmithProvider
+    flagsmith={flagsmith}
+    serverState={serverState}
+    options={{ preventFetch: true }}
+>
+    <Component {...pageProps} />
+</FlagsmithProvider>
+```
+
+`serverState` on its own only hydrates the provider with the flags
+fetched on the server — it does not initialise the client.
+`FlagsmithProvider` only calls `flagsmith.init()` when `options` is
+provided, so without `options` (and without calling `flagsmith.init()`
+yourself before rendering) the client is never initialised and
+`useFlagsmithLoading()` can stay in its loading state
+(`isLoading: true`) even though the server-rendered flags are already
+available.
+
+`preventFetch: true` tells `init()` to use the hydrated
+`serverState` without making an additional client-side request for
+flags. If you do want the client to fetch fresh flags after hydration,
+still pass `options` (including your `environmentID`) and omit
+`preventFetch`:
+
+```tsx
+<FlagsmithProvider
+    flagsmith={flagsmith}
+    serverState={serverState}
+    options={{ environmentID: 'YOUR_ENVIRONMENT_ID' }}
+>
+    <Component {...pageProps} />
+</FlagsmithProvider>
+```
+
 ## Contributing
 
 Please read [CONTRIBUTING.md](https://gist.github.com/kyle-ssg/c36a03aebe492e45cbd3eefb21cb0486) for details on our code of conduct, and the process for submitting pull requests to us.
