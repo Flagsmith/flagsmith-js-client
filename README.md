@@ -38,9 +38,9 @@ experiment will record no exposures at all.
 
 | API | Records `$flag_exposure`? |
 |-----|---------------------------|
-| `getExperimentFlag(name)` | Yes — when events are enabled, an identity is set, and that identity is enrolled in the flag's experiment |
-| `trackExposureEvent(name)` | Yes — records an exposure explicitly (events enabled and an identity resolved) |
-| `useExperiment(name)` (React) | Yes — records an exposure for the enrolled identity |
+| `getExperimentFlag(name)` | Yes — when events are enabled, the flag was loaded from the server and is enabled, an identity is set, and that identity is enrolled in the flag's experiment |
+| `trackExposureEvent(name)` | Yes — records an exposure explicitly when events are enabled and an identity resolves (via `identify()` or `opts.identifier`) |
+| `useExperiment(name)` (React) | Yes — when events are enabled, the flag was loaded from the server and is enabled, and the identity is enrolled in its experiment |
 | `getValue(name)`, `hasFeature(name)`, `getAllFlags()` | No — these only read the current flag state |
 | `useFlags(...)` (React) | No — this only reads the current flag state |
 
@@ -58,10 +58,17 @@ const variant = flag?.variant;
 const value = flagsmith.getValue('checkout_cta');
 ```
 
-Exposure recording also requires the events pipeline to be enabled
-(`enableEvents: true` in `init`) and an identified user (see
-`identify()`); without those, `getExperimentFlag()` degrades to a plain
-flag read and records nothing.
+To record an exposure with `getExperimentFlag()` or `useExperiment()`,
+the events pipeline must be enabled (`enableEvents: true` in `init`),
+the flag must have been loaded from the server (not from cache or
+defaults) and be enabled, and the evaluation context must have an
+identified user (see `identify()`); without those, these APIs return
+the flag but record nothing. `trackExposureEvent()` can also use an
+explicit `opts.identifier` without calling `identify()`.
+
+> Note: the experimentation APIs above are currently marked
+> `@experimental` in the type definitions and may change without
+> notice.
 
 ## Contributing
 
