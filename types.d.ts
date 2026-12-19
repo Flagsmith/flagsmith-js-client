@@ -263,6 +263,9 @@ T extends string = string
     stopListening: () => void;
     /**
      * Returns whether a feature is enabled, or a fallback value if it does not exist.
+     * This is a plain flag read: it does not record a "$flag_exposure" event,
+     * even if the feature belongs to a running experiment. Use
+     * getExperimentFlag() (or trackExposureEvent()) to record an exposure.
      * @param {HasFeatureOptions} [optionsOrSkipAnalytics=false] If `true`, will not track analytics for this flag
      * evaluation. Using a boolean for this parameter is deprecated - use `{ skipAnalytics: true }` instead.
      * @param [optionsOrSkipAnalytics.fallback=false] Returns this value if the feature does not exist.
@@ -276,6 +279,10 @@ T extends string = string
 
     /**
      * Returns the value of a feature, or a fallback value.
+     * This is a plain flag read: it does not record a "$flag_exposure" event,
+     * even if the feature belongs to a running experiment. Reading an
+     * experiment variant with getValue() therefore records no exposure;
+     * use getExperimentFlag() (or trackExposureEvent()) instead.
      * @param [options.json=false] Deserialise the feature value using `JSON.parse` and return the result or `options.fallback`.
      * @param [options.fallback=null] Return this value in any of these cases:
      * * The feature does not exist.
@@ -343,6 +350,13 @@ T extends string = string
      * the flag's experiment, i.e. `flag.experiment.inExperiment` is true).
      * When events are disabled (enableEvents is not set) this degrades to a
      * plain flag read.
+     *
+     * Unlike getValue(), hasFeature() and getAllFlags() — which never record
+     * an exposure — this is the read to use for experiment variants, on
+     * every code path that shows the variant to the user.
+     * @example
+     * const flag = flagsmith.getExperimentFlag("checkout_cta");
+     * const variant = flag?.variant; // exposure recorded if enrolled
      * @experimental @internal
      */
     getExperimentFlag: (featureName: string) => IFlagsmithFeature | null;
